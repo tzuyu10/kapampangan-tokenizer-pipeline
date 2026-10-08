@@ -35,6 +35,32 @@ Describe this as **source-embedding adaptation**, not full-model fine-tuning. A 
 
 ## Installed trained bundles and evidence
 
+2026-10-09 identity caveat: the user supplied a screenshot reporting a separate
+weighted penalty-32 evaluation (1,659 test rows; Plain BPE BLEU 45.802,
+chrF++ 65.397; penalty-32 BLEU 45.619, chrF++ 65.192). Subsequently inspected
+`D:/Downloads/kaggle_bleu_chrf_inputs_30epochs_weighted32.zip` and
+`D:/Downloads/NLLB_600M_Kaggle_BLEU_CHRF_30Epochs_Weighted32.ipynb`:
+these inputs genuinely contain weighted penalty-32, not hard-constrained Morph-BPE.
+Recomputed both weight/tokenizer hashes and confirmed they match the notebook's
+pinned expected checkpoints; CSV hash matches both manifests and saved split
+manifests are byte-identical (1,659 test IDs). Both histories complete 30 epochs
+and select epoch 30; weighted32 validation loss is 1.2381957805, versus Plain
+BPE 1.2331663835. Core declared training settings match. The evaluator enforces
+matched settings and rows, uses FP32, four beams, 160 maximum new tokens, corpus
+BLEU (13a) and chrF++ (character order 6, word order 2, beta 2).
+This ZIP contains inputs, not predictions/results; the notebook has no saved
+execution outputs. Screenshot scores therefore remain reported, not independently
+recomputed. The local installed
+`morph_bpe/source_artifact/tokenizer-manifest.json` instead declares
+`paper_aligned_hard_constrained: true` and `weighted_penalty_used: false`.
+The supplied evaluation package resolves the user's condition identity; the
+local app installation remains a different artifact and was not replaced.
+Current local bundle manifests share data SHA-256
+`69a67a2773a5ecb49d16ef01c47057bd9b75916cf10f55d397df01d13c29c01b`,
+exclude no training IDs, and their tokenization audit records train 12,911,
+validation 1,636, test 1,659. Older dataset counts/checksums below are historical,
+not the current installed dataset identity.
+
 Local installation paths (ignored by Git):
 
 - `nllb/checkpoints/plain_bpe/`
@@ -68,7 +94,7 @@ The supplied translation CSV is `kpm_tgl_cleaned.csv`, with columns `id,source,t
 
 `notebooks/NLLB_600M_Kaggle_Paired_Evaluation.ipynb` evaluates both saved bundles on identical rows, sequentially on one GPU. It computes corpus BLEU (13a) and chrF++ with signatures and writes aligned predictions, references, and a comparison CSV. It does no training and does not compute morphology F1 or statistical significance. FP32 generation, per-sentence progress saving, and identity-checked resume are implemented. The original full CSV and both full model backups are inputs. Default split is test; do not tune parameters using test results. See `notebooks/README_PAIRED_EVALUATION.md`.
 
-No completed paired BLEU/chrF++ result was established during the integration work. Do not invent evaluation scores, superiority claims, or human validation. Small examples under `examples/translation-tests` are sampled from the existing test split, not a new independent test set.
+No completed paired BLEU/chrF++ result was established during the earlier integration work. The user has since supplied the evaluation screenshot recorded above; underlying outputs and statistical significance remain unverified. Do not invent superiority claims or human validation. Small examples under `examples/translation-tests` are sampled from the existing test split, not a new independent test set.
 
 ## Web app architecture
 
@@ -119,7 +145,7 @@ Input limits: 500 characters and the trained source-token limit; overlength sour
 
 ## Portable setup and distribution
 
-Use **`webapp/RUNNING.md`** as the current setup guide. Older documentation may describe the pre-translation stage. Python 3.11/3.12 and Node/npm are required. Local environment: `.venv-translation`; local base-weight cache: `.cache/huggingface`. Startup must not depend on absolute paths to the original author's Downloads or Thesis Time workspace.
+Use **`webapp/RUNNING.md`** as the current setup guide. Older documentation may describe the pre-translation stage. Standard 64-bit Python 3.11/3.12/3.13 and Node/npm are required; free-threaded Python is not supported by setup. The Windows script tries launcher versions 3.12, 3.11, 3.13, then a version-checked PATH Python, and validates existing translation environments. Python 3.13 uses SentencePiece 0.2.1; older supported versions retain 0.2.0. Transformers remains pinned at 4.48.3. Local environment: `.venv-translation`; local base-weight cache: `.cache/huggingface`. Startup must not depend on absolute paths to the original author's Downloads or Thesis Time workspace.
 
 Model bundles are intentionally not tracked in Git. On 2026-10-06, prepared local `release-assets/plain_bpe_inference.zip` (28,493,186 bytes) and `morph_bpe_inference.zip` (28,458,055 bytes), plus `SHA256SUMS.txt`, from the installed full bundles. Each ZIP contains 24 files and omits `last.pt` and Python caches; both passed clean-directory installation and real inference checks. They have not been uploaded as public release assets. Supply them directly or publish authorized release assets separately. A fresh clone without bundles cannot translate. Preserve the full Kaggle backups separately for training resume.
 
@@ -156,8 +182,18 @@ Not established: full Kaggle evaluation completion, human translation quality, s
 
 The project owner requires this file to be updated after every project-related user prompt, including question-only turns. Read `AGENTS.md` for the mandatory maintenance workflow. Keep durable facts in the relevant sections and replace the latest-interaction summary each turn, rather than accumulating a transcript.
 
+## Candidate supplementary evaluation workbook (2026-10-09)
+
+- Request (2026-10-09): inspect D:/Downloads/Kapampangan-Tagalog-Validation-dataset-1_0597c402-481a-4c23-8f43-7e976d444621.xlsx as a possible new test source.
+- Read-only OpenXML inspection: one sheet, Kapampangan-Tagalog-Validation-, A1:F846; 845 unique normalized source entries, no blank source/target pairs. Columns include ID, Kapampangan, filipino, Correct Translation, Comments (Optional). Corrections are populated on 122 rows and comments on 41; blank correction cells do not establish reviewer approval.
+- Compared against the exact weighted32 CSV: NFKC/lowercase/whitespace-normalized source matches on 140 workbook rows (train 100, validation 24, test 16). No workbook IDs match CSV IDs. Among the remaining 705, punctuation-insensitive matching flags three more (train 2, test 1), leaving at most 702 candidate new entries, not a validated independent set.
+- Before the extra three exclusions, 71 of 705 candidates have one whitespace token, 109 have at most three, 596 have four or more, 37 contain slash alternatives in source/target, and 118 have corrections. Word counts are not sentence classification. Sample target cells C107/C108 show mojibake; reference cleanup/reviewer adjudication is needed.
+- No fuzzy, transliteration/orthographic-variant, shared-document/group, or tokenizer-corpus overlap audit completed. Proposed supplementary fixed evaluation after deduplication and reference review, separating lexical items from sentence-level results. Keep original 1,659-sentence result; do not select examples based on model outputs.
+- No workbook/CSV/model edits, new test set, notebook run, or generation. Context-only update. Next step, if authorized: create an auditable candidate/exclusion report, then freeze reviewed new pairs and evaluate both saved models identically.
+
 ## Latest interaction
 
-- Request: rename the tokenizer visualization heading to Tokenizer Process Visualization.
-- Updated TokenizerPage.jsx page heading from Tokenization (the current source label) to Tokenizer Process Visualization. The Tokenization navigation tab remains as specified in the four-tab layout.
-- Verified the requested heading in source and checked the diff. Text-only change; no tests or model execution needed. Refresh the frontend to see the current source; older running builds may still show the previous training-visualization heading.
+- Request (2026-10-09): whether using the encoder would produce much better scores.
+- Clarified that the current model already uses NLLB's encoder; the proposed change is training/adapting its weights rather than keeping them frozen. This could help contextual composition of custom subwords, but large gains and a Morph-BPE advantage are not established. More trainable parameters can also overfit or disrupt pretrained representations.
+- Proposed, not implemented: a matched four-condition ablation (Plain BPE/penalty32 crossed with embedding-only/embedding plus encoder adaptation), initially considering encoder LoRA rather than full encoder unfreezing. Keep decoder frozen to isolate encoder adaptation, use identical controls, select settings on validation, and preserve original test results. Existing historical LoRA experiments on other tokenizers/data are not evidence for gains on these current weighted32 bundles.
+- Consulted primary MT adaptation research showing that more extensive fine-tuning is not universally better. No score forecast, training launch, notebook/model/code edits, or tests; context-only update.

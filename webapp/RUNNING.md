@@ -18,7 +18,7 @@ Backend regression checks: run `.venv-translation/Scripts/python.exe -m unittest
 
 ## Requirements
 
-- Git, Python **3.11 or 3.12**, and Node.js **22 LTS** with npm.
+- Git, standard 64-bit Python **3.11, 3.12, or 3.13**, and Node.js **22 LTS** with npm. Free-threaded Python is not supported by this setup.
 - Internet for dependency installation and the initial NLLB base download (approximately 2.5 GB). Allow additional space for environments and caches. 16 GB RAM is a practical target for CPU testing.
 - One or both trusted trained model ZIPs supplied by the project maintainer. A fresh Git clone does not contain them.
 
@@ -44,6 +44,12 @@ Run once:
 ```powershell
 .\webapp\setup-translation.cmd
 ```
+
+Setup reuses `.venv-translation` if present. Otherwise it tries the Windows
+launcher for Python 3.12, 3.11, then 3.13, and falls back to a supported `python`
+on PATH. Your existing `.venv` is not modified. Python 3.13 uses SentencePiece
+0.2.1 for prebuilt wheels; 3.11/3.12 retain 0.2.0. Transformers stays pinned to
+4.48.3 for generation-trace compatibility. Setup prints the selected version.
 
 Wait for `Setup complete`. Install the two downloaded ZIPs (replace the example paths):
 
@@ -72,7 +78,7 @@ Open `http://localhost:5173`. Later starts only require the backend command and 
 
 ## 3. macOS / Linux
 
-Use an installed Python 3.11 or 3.12 executable (substitute python3.11 if appropriate):
+Use an installed Python 3.11, 3.12, or 3.13 executable (substitute python3.11 or python3.13 if appropriate):
 
 ```bash
 python3.12 -m venv .venv-translation
@@ -122,7 +128,8 @@ Research evaluation notebooks and datasets are excluded from this app-only branc
 
 ## Troubleshooting
 
-- **Python launcher missing:** install Python 3.11/3.12 with the Windows launcher, then reopen the terminal.
+- **Python not found:** install standard 64-bit Python 3.11/3.12/3.13 with the Windows launcher or add it to PATH, then reopen the terminal.
+- **Unsupported existing environment:** rename `.venv-translation` as a backup and rerun setup with a supported Python. Do not delete or modify the separate research `.venv`.
 - **Setup failed:** read the pip error above the failure message; do not start the backend until installation succeeds.
 - **Checkpoint unavailable:** obtain and install the model ZIP. Source code alone is not a trained model.
 - **Backend unreachable:** keep its terminal running and check for startup errors. Avoid running two backends on port 8000.
