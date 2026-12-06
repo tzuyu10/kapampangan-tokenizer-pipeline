@@ -36,6 +36,18 @@ UNI = UnigramLM(ARTIFACTS / "unigram-lm-6080" / "tokenizer.json")
 NAMES = ("MorphBPE", "Plain BPE", "Unigram-LM")
 DEFAULT_COMPARISON_TOKENIZER = "variant:pam_tl_infix_first48_6080"
 COMPARISON_VOCAB_SIZES = {6080, 8192}
+# Final v5 matched trio (same corpus, 8,192 tokens). Any of the three compares against the other two.
+V5_MATCHED_SET = {
+    "MorphBPE": "variant:v5_infix_l32_b32_8192",
+    "Plain BPE": "variant:v5_plain_8192",
+    "Unigram-LM": "unigram-lm-8192-v5",
+}
+
+
+def _default_comparison_tokenizer() -> str:
+    if tokenizer_variants.default_tokenizer() == V5_MATCHED_SET["MorphBPE"]:
+        return V5_MATCHED_SET["MorphBPE"]
+    return DEFAULT_COMPARISON_TOKENIZER
 
 SKIP_KINDS = {"whitespace"}
 
@@ -77,7 +89,7 @@ def _comparison_tokenizers(
     Those selections compare against the new infix-first48 of the same size.
     An explicit existing MorphBPE selection remains the MorphBPE row.
     """
-    selected_id = DEFAULT_COMPARISON_TOKENIZER if tokenizer_id is None else tokenizer_id
+    selected_id = _default_comparison_tokenizer() if tokenizer_id is None else tokenizer_id
     selected, _pretokenize, selected_info = tokenizer_variants.load(selected_id)
     size = selected_info["source_vocab_size"]
     if type(size) is not int or size not in COMPARISON_VOCAB_SIZES:
@@ -85,16 +97,20 @@ def _comparison_tokenizers(
     variant = selected_info["tokenizer_variant"].lower()
     if "unigram" in variant or selected_id.startswith("unigram-lm-"):
         selected_row = "Unigram-LM"
-    elif variant in {"plain", "plain_bpe"} or selected_id.startswith("variant:pam_tl_plain_"):
+    elif (variant in {"plain", "plain_bpe", "plain_bpe_v5"} or selected_id.startswith("variant:pam_tl_plain_")
+            or selected_id == V5_MATCHED_SET["Plain BPE"]):
         selected_row = "Plain BPE"
     else:
         selected_row = "MorphBPE"
 
-    row_ids = {
-        "MorphBPE": f"variant:pam_tl_infix_first48_{size}",
-        "Plain BPE": f"variant:pam_tl_plain_{size}",
-        "Unigram-LM": f"unigram-lm-{size}",
-    }
+    if selected_id in V5_MATCHED_SET.values():
+        row_ids = dict(V5_MATCHED_SET)
+    else:
+        row_ids = {
+            "MorphBPE": f"variant:pam_tl_infix_first48_{size}",
+            "Plain BPE": f"variant:pam_tl_plain_{size}",
+            "Unigram-LM": f"unigram-lm-{size}",
+        }
     tokenizers, identities = {}, {}
     for name, identifier in row_ids.items():
         if name == selected_row:

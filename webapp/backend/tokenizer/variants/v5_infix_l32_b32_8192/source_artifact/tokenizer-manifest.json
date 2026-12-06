@@ -1,0 +1,59 @@
+{
+  "actual_vocabulary_size": 8192,
+  "artifact_fingerprint": "96a8fd33a0b265076b9a7b96bb7da8e437b466c5ab4cb1dbb4ea72e54ac9f591",
+  "artifact_type": "kapampangan_morphbpe",
+  "core_file_sha256": {
+    "merges.json": "309b71bf4664c065d024cbd9b77f997733b6f0e346abb0aa4980999b04a7f24b",
+    "normalization.json": "93feac29893a18dfcb6c77e54ce5e02d10a5ebd57b4a5f0d83590bf21a231005",
+    "pretokenizer.json": "6315cf42d8aa53234fe3d31fee173be7fb7e382debe8b0e3d911ab8a9ecf0cda",
+    "special_tokens.json": "7735fa9451bc5d4b8495c2cc9aec21d3882b2f65d24e38577de3e6a5d6f0535c",
+    "tokenizer.json": "1220a6fc1a480d2464b06267b2eff464f0f79d35ecfeef667a9946e6460e5326",
+    "vocab.json": "50cc477446307ee744d4a39b2da5cec9965440334eec875546357e3f08bf171b"
+  },
+  "dataset_fingerprint": "0cd9c7c07226db54fd5c4a89aa13350a7b708da764854d3b23738ac2b6833eaf",
+  "merge_count": 7642,
+  "metadata": {
+    "amendment": 3,
+    "candidate": true,
+    "config": "infix_l32_b32",
+    "full_trajectory_report": {
+      "algorithm": "allowed_frequency_minus_crossing_penalty",
+      "crossing_penalty": 32,
+      "failed_targets": [],
+      "final_vocabulary_size": 8192,
+      "merge_rules_learned": 7642,
+      "protected_boundary_merge_violations": 0,
+      "requested_targets": [
+        4096,
+        5000,
+        6080,
+        7000,
+        8192
+      ],
+      "selected_merges_with_crossing_evidence": 392,
+      "stopped_because": "maximum_target_reached",
+      "surface_specific_runtime_guarantees": [],
+      "trained_targets": [
+        4096,
+        5000,
+        6080,
+        7000,
+        8192
+      ]
+    },
+    "held_out_test_used": false,
+    "lexicon_used_at_runtime": false,
+    "merge_score": "A-32*C+32*I_infix",
+    "morfessor_soft_boundaries_sha256": null,
+    "neural_model_training": false,
+    "protocol_sha256": "cf9b5fa17dd957294510198be5540bf134ca91d5d0d265dd54c32e98041c237f",
+    "selection_performed": false,
+    "stream_manifest_fingerprint": "71dbb4a4ba857c2de78b51cf9e2341f12cbd0b3901a1670acc3435f8fced65b4",
+    "training_stream_sha256": "e587e5edd1b4d6ef67d98c36704f0fe51067857c07137c094e841c314be0fa83",
+    "vocabulary_budget": 8192
+  },
+  "protected_boundary_merge_violations": 0,
+  "schema_version": "1.0.0",
+  "special_token_count": 4,
+  "target_vocabulary_size": 8192
+}

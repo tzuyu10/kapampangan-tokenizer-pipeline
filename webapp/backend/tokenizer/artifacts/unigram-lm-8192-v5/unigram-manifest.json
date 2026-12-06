@@ -1,0 +1,32 @@
+{
+  "actual_vocabulary_size": 8192,
+  "algorithm": "unigram_lm",
+  "amendment": 3,
+  "artifact_fingerprint": "91f17cfe62d3b42bf486b33ee033f6f7779912947e7bf2e497f8ee4e7acbc419",
+  "artifact_type": "matched_fresh_unigram",
+  "candidate": true,
+  "config": "unigram_8192",
+  "dataset_fingerprint": "0cd9c7c07226db54fd5c4a89aa13350a7b708da764854d3b23738ac2b6833eaf",
+  "decoder": "Fuse",
+  "held_out_test_used": false,
+  "lexicon_used_at_runtime": false,
+  "library_version": "0.21.0",
+  "neural_model_training": false,
+  "normalizer": null,
+  "not_nllb_target_tokenizer": true,
+  "pre_tokenizer": null,
+  "protocol_sha256": "cf9b5fa17dd957294510198be5540bf134ca91d5d0d265dd54c32e98041c237f",
+  "selection_performed": false,
+  "source_run": "corpus-expansion-v2/tokenizer_v5/runs3/unigram_8192/vocab-8192",
+  "special_tokens": [
+    "<pad>",
+    "<unk>",
+    "<s>",
+    "</s>"
+  ],
+  "stream_manifest_fingerprint": "71dbb4a4ba857c2de78b51cf9e2341f12cbd0b3901a1670acc3435f8fced65b4",
+  "tokenizer_sha256": "2fa25a2f1d90cc8079847a98b8c3efc3f7390f404077f2e92e3dddf202dbd2ce",
+  "training_stream_sha256": "bbd6c30c88283e994b365f9226c734d5b22305cc03f1ffde26d4b34b330f12d3",
+  "v5_source_artifact_fingerprint": "a0986ba24d1311e3cc43dd5ff22078635c455129ab1bf3d3b71f9afa908dd6b5",
+  "v5_source_manifest_sha256": "47bae0b1647618174ebdbbd0492937695c04d54c2c2d7a9f256fb70da52e5fcc"
+}

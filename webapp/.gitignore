@@ -17,3 +17,5 @@ backend/tokenizer/variants/*
 !backend/tokenizer/variants/pam_tl_infix_first48_6080/
 !backend/tokenizer/variants/pam_tl_infix_first48_8192/
 !backend/tokenizer/variants/pam_tl_plain_8192/
+!backend/tokenizer/variants/v5_infix_l32_b32_8192/
+!backend/tokenizer/variants/v5_plain_8192/

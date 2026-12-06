@@ -30,10 +30,23 @@ def bundle_root():
     return Path(os.environ.get('KAPAMPANGAN_MODEL_DIR', str(ROOT / 'nllb' / 'checkpoints'))).resolve()
 
 
+# Final v5 models (best validation seed, 44). Used when no bundle is selected and the folder exists;
+# otherwise the original folder named after the condition is used.
+DEFAULT_BUNDLES = {'plain_bpe': 'plain_bpe_v5_seed44',
+                   'morph_bpe': 'morph_bpe_v5_infix_l32_b32_seed44'}
+
+
+def default_bundle_name(condition):
+    preferred = DEFAULT_BUNDLES.get(condition)
+    if preferred and (bundle_root() / preferred / 'manifest.json').is_file():
+        return preferred
+    return condition
+
+
 def resolve_bundle_path(condition):
     if condition not in CONDITIONS:
         raise ValueError('Unknown model condition')
-    name = safe_bundle_name(os.environ.get(SELECTION_ENV[condition], condition))
+    name = safe_bundle_name(os.environ.get(SELECTION_ENV[condition]) or default_bundle_name(condition))
     root = bundle_root()
     path = (root / name).resolve()
     if path.parent != root:

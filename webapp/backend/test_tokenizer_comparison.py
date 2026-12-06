@@ -77,8 +77,13 @@ class TokenizerComparisonTests(unittest.TestCase):
         )
         self.loader = patch.object(comparison.tokenizer_variants, "load", side_effect=self.load)
         self.loader.start()
+        # These fixtures cover the pam_tl dispatch; the installed v5 default is tested separately.
+        self.default = patch.object(comparison, "_default_comparison_tokenizer",
+                                    return_value=comparison.DEFAULT_COMPARISON_TOKENIZER)
+        self.default.start()
 
     def tearDown(self):
+        self.default.stop()
         self.loader.stop()
         self.temporary.cleanup()
 
@@ -190,12 +195,20 @@ class InstalledTokenizerComparisonTests(unittest.TestCase):
         ("variant:pam_tl_plain_8192", 8192, "Plain BPE"),
         ("unigram-lm-6080", 6080, "Unigram-LM"),
         ("unigram-lm-8192", 8192, "Unigram-LM"),
+        ("variant:v5_infix_l32_b32_8192", 8192, "MorphBPE"),
+        ("variant:v5_plain_8192", 8192, "Plain BPE"),
+        ("unigram-lm-8192-v5", 8192, "Unigram-LM"),
     )
 
-    def test_installed_catalog_has_all_six_options_and_new_morph_default(self):
+    def test_installed_catalog_has_all_options_and_final_v5_morph_default(self):
         result = tokenizer_variants.catalog()
         available = {entry["id"]: entry for entry in result["tokenizers"]}
-        self.assertEqual(result["default_tokenizer"], "variant:pam_tl_infix_first48_6080")
+        self.assertEqual(result["default_tokenizer"], "variant:v5_infix_l32_b32_8192")
+        for selected in comparison.V5_MATCHED_SET.values():
+            with self.subTest(v5_selected=selected):
+                ids = {row: info["id"] for row, info in
+                       comparison.configuration(selected)["metadata"]["tokenizers"].items()}
+                self.assertEqual(ids, comparison.V5_MATCHED_SET)
         for identifier, size, _row in self.CASES:
             with self.subTest(identifier=identifier):
                 self.assertIn(identifier, available)
@@ -228,7 +241,7 @@ class InstalledTokenizerComparisonTests(unittest.TestCase):
                 self.assertEqual(result["comparison"]["selected"], identity)
                 self.assertEqual(result["comparison"]["source_vocab_size"], size)
                 self.assertEqual(result["comparison"]["tokenizers"][selected_row], identity)
-                expected_ids = {
+                expected_ids = dict(comparison.V5_MATCHED_SET) if identifier in comparison.V5_MATCHED_SET.values() else {
                     "MorphBPE": f"variant:pam_tl_infix_first48_{size}",
                     "Plain BPE": f"variant:pam_tl_plain_{size}",
                     "Unigram-LM": f"unigram-lm-{size}",

@@ -1,0 +1,17 @@
+{
+  "actual_vocabulary_size": 8192,
+  "amendment": 3,
+  "artifact_fingerprint": "a0986ba24d1311e3cc43dd5ff22078635c455129ab1bf3d3b71f9afa908dd6b5",
+  "artifact_type": "matched_fresh_unigram",
+  "candidate": true,
+  "config": "unigram_8192",
+  "dataset_fingerprint": "0cd9c7c07226db54fd5c4a89aa13350a7b708da764854d3b23738ac2b6833eaf",
+  "held_out_test_used": false,
+  "lexicon_used_at_runtime": false,
+  "neural_model_training": false,
+  "protocol_sha256": "cf9b5fa17dd957294510198be5540bf134ca91d5d0d265dd54c32e98041c237f",
+  "selection_performed": false,
+  "stream_manifest_fingerprint": "71dbb4a4ba857c2de78b51cf9e2341f12cbd0b3901a1670acc3435f8fced65b4",
+  "tokenizer_sha256": "2fa25a2f1d90cc8079847a98b8c3efc3f7390f404077f2e92e3dddf202dbd2ce",
+  "training_stream_sha256": "bbd6c30c88283e994b365f9226c734d5b22305cc03f1ffde26d4b34b330f12d3"
+}

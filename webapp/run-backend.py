@@ -16,7 +16,7 @@ def choose_bundle(condition, available):
     if not candidates:
         print(f'No installed {label} bundles. This translation slot will be unavailable.')
         return None
-    current = os.environ.get(model_bundles.SELECTION_ENV[condition], condition)
+    current = os.environ.get(model_bundles.SELECTION_ENV[condition]) or model_bundles.default_bundle_name(condition)
     default = next((i for i, item in enumerate(candidates, 1) if item['bundle_id'] == current), 1)
     print(f'\nChoose the {label} model:')
     for index, item in enumerate(candidates, 1):
@@ -43,7 +43,7 @@ def main(argv=None):
     parser.add_argument('--select-models', action='store_true', help='Choose each translation bundle from a menu.')
     parser.add_argument('--plain-bundle', metavar='NAME', help='Named installed bundle for the Plain BPE slot.')
     parser.add_argument('--morph-bundle', metavar='NAME', help='Named installed bundle for the Morph-BPE slot.')
-    parser.add_argument('--defaults', action='store_true', help='Use the original plain_bpe and morph_bpe folders.')
+    parser.add_argument('--defaults', action='store_true', help='Use the default bundles (final v5 seed 44 when installed, else the plain_bpe and morph_bpe folders).')
     args = parser.parse_args(argv)
     if args.select_models and (args.plain_bundle or args.morph_bundle or args.defaults):
         parser.error('Use the menu or explicit bundle names, not both.')

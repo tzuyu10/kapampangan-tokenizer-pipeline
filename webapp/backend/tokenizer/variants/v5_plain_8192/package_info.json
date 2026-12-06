@@ -1,0 +1,8 @@
+{
+  "label": "Plain BPE v5 (final matched baseline), 8,192 tokens (Kapampangan + 10% Tagalog)",
+  "tokenizer_variant": "plain_bpe_v5",
+  "source_vocab_size": 8192,
+  "tokenizer_sha256": "f1c1a9ace05a433912d31166e21bcd3d81ca69fbaebccea5ca038c33b410797e",
+  "artifact_manifest_sha256": "d35ea8dd0ac3027faba7894137790c5df9f6bbfcc6667189b77f127241cd0b35",
+  "runtime_sha256": "b78b9e0b6535e32063aecfbcc22bce2f4ff70bae25f23e264e081e9460f5d157"
+}

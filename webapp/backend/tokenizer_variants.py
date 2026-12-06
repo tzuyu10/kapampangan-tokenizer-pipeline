@@ -10,17 +10,21 @@ import sys
 import model_bundles
 
 TOKENIZER_ROOT = Path(__file__).resolve().parent / 'tokenizer'
-DEFAULT_TOKENIZER = 'variant:pam_tl_infix_first48_6080'
+# Final v5 Morph-BPE (infix_l32_b32, 8,192) first; older packs are fallbacks if it is not installed.
+DEFAULT_TOKENIZER = 'variant:v5_infix_l32_b32_8192'
+FALLBACK_TOKENIZERS = ('variant:pam_tl_infix_first48_6080',)
 LEGACY = {
     'plain-bpe': ('Plain BPE, 6,080 tokens (Kapampangan + Tagalog)', 'plain_bpe'),
     'morphbpe-penalty32': ('Weighted Morph-BPE, penalty 32 (visualization)', 'weighted_penalty32'),
 }
-UNIGRAM = {'unigram-lm-6080': 6080, 'unigram-lm-8192': 8192}
+UNIGRAM = {'unigram-lm-6080': 6080, 'unigram-lm-8192': 8192, 'unigram-lm-8192-v5': 8192}
+UNIGRAM_LABELS = {'unigram-lm-8192-v5': 'Unigram-LM v5 (final matched baseline), 8,192 tokens (Kapampangan + 10% Tagalog)'}
 
 
 def default_tokenizer():
-    if (TOKENIZER_ROOT / 'variants' / DEFAULT_TOKENIZER.removeprefix('variant:')).is_dir():
-        return DEFAULT_TOKENIZER
+    for candidate in (DEFAULT_TOKENIZER, *FALLBACK_TOKENIZERS):
+        if (TOKENIZER_ROOT / 'variants' / candidate.removeprefix('variant:')).is_dir():
+            return candidate
     return 'morphbpe-penalty32'
 
 
@@ -161,7 +165,7 @@ def _load_unigram(tokenizer_id):
     if tok.vocabulary_size != size:
         raise ValueError('Unigram vocabulary size does not match its catalog entry.')
     runtime_hash = hashlib.sha256((TOKENIZER_ROOT / 'unigram_runtime.py').read_bytes()).hexdigest()
-    info = _metadata(tokenizer_id, f'Unigram-LM, {size:,} tokens (Kapampangan + Tagalog)',
+    info = _metadata(tokenizer_id, UNIGRAM_LABELS.get(tokenizer_id, f'Unigram-LM, {size:,} tokens (Kapampangan + Tagalog)'),
                      'unigram_lm', size, 'tokenizer', algorithm='unigram_lm',
                      tokenizer_sha256=artifact_hash, runtime_sha256=runtime_hash)
     return tok, _pretokenize, info

@@ -6,7 +6,7 @@ import ExampleChips from "../components/ExampleChips.jsx";
 import { tokenize, getExamples, getTokenizers } from "../api.js";
 
 const MAX_LEN = 500;
-const DEFAULT_TOKENIZER = "variant:pam_tl_infix_first48_6080";
+const DEFAULT_TOKENIZER = "variant:v5_infix_l32_b32_8192";
 
 export default function TokenizerPage({ translationSource, onTokenized, onCleared }) {
   const [text, setText] = useState("");

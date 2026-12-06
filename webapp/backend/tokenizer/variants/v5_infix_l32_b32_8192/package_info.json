@@ -1,0 +1,8 @@
+{
+  "label": "Morph-BPE v5 (final): infix bonus, lambda 32 / beta 32, 8,192 tokens (Kapampangan + 10% Tagalog)",
+  "tokenizer_variant": "morphbpe_infix_l32_b32_v5",
+  "source_vocab_size": 8192,
+  "tokenizer_sha256": "1220a6fc1a480d2464b06267b2eff464f0f79d35ecfeef667a9946e6460e5326",
+  "artifact_manifest_sha256": "d479b94a471839a3178e184084aaf847733fda3e6591104c4e65ee159afbd562",
+  "runtime_sha256": "b78b9e0b6535e32063aecfbcc22bce2f4ff70bae25f23e264e081e9460f5d157"
+}
