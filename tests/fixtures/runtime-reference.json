@@ -1,0 +1,1303 @@
+{
+  "source_commit": "d00db7cfe04aaab5ad2f28ff118afec75fbfd050",
+  "artifact_sha256": {
+    "checksums.sha256": "2ada25547f62c9850390c804ea5377589d5ac994ffcb2239cec35ec0ca381489",
+    "merges.json": "58c9855c171632c633a3ecb909725f1e9bbdfc8d684dde30b1f66986d1dcfc90",
+    "normalization.json": "93feac29893a18dfcb6c77e54ce5e02d10a5ebd57b4a5f0d83590bf21a231005",
+    "pretokenizer.json": "6315cf42d8aa53234fe3d31fee173be7fb7e382debe8b0e3d911ab8a9ecf0cda",
+    "special_tokens.json": "7735fa9451bc5d4b8495c2cc9aec21d3882b2f65d24e38577de3e6a5d6f0535c",
+    "tokenizer-manifest.json": "3f2b7f37aa59e1e62fc045d0279584c63f2fbc3c96403c2dbca772ae5537a8e4",
+    "tokenizer.json": "3021219634a9f510489405526fca3e8d60823089f95673bcf9c0f9a4e4c7e972",
+    "TOKENIZER_CARD.md": "44dbdd48f7ea6ae3c2d1f77a2801f894a7450df628cc1fda3e84941701b28eea",
+    "vocab.json": "80ce4c53f57f9bd09152d44a35ae6521f6dfd9a5655b7d74802affc14e6943c3"
+  },
+  "cases": [
+    {
+      "text": "",
+      "add_special_tokens": false,
+      "encoding": {
+        "normalized_text": "",
+        "tokens": []
+      },
+      "decoded": ""
+    },
+    {
+      "text": "",
+      "add_special_tokens": true,
+      "encoding": {
+        "normalized_text": "",
+        "tokens": [
+          {
+            "token": "<s>",
+            "identifier": 2,
+            "start": 0,
+            "end": 0,
+            "pretoken_kind": "special",
+            "vocabulary_kind": "special"
+          },
+          {
+            "token": "</s>",
+            "identifier": 3,
+            "start": 0,
+            "end": 0,
+            "pretoken_kind": "special",
+            "vocabulary_kind": "special"
+          }
+        ]
+      },
+      "decoded": ""
+    },
+    {
+      "text": "misamban",
+      "add_special_tokens": false,
+      "encoding": {
+        "normalized_text": "misamban",
+        "tokens": [
+          {
+            "token": "mi",
+            "identifier": 1638,
+            "start": 0,
+            "end": 2,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "merge"
+          },
+          {
+            "token": "samban",
+            "identifier": 3253,
+            "start": 2,
+            "end": 8,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "merge"
+          }
+        ]
+      },
+      "decoded": "misamban"
+    },
+    {
+      "text": "misamban",
+      "add_special_tokens": true,
+      "encoding": {
+        "normalized_text": "misamban",
+        "tokens": [
+          {
+            "token": "<s>",
+            "identifier": 2,
+            "start": 0,
+            "end": 0,
+            "pretoken_kind": "special",
+            "vocabulary_kind": "special"
+          },
+          {
+            "token": "mi",
+            "identifier": 1638,
+            "start": 0,
+            "end": 2,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "merge"
+          },
+          {
+            "token": "samban",
+            "identifier": 3253,
+            "start": 2,
+            "end": 8,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "merge"
+          },
+          {
+            "token": "</s>",
+            "identifier": 3,
+            "start": 8,
+            "end": 8,
+            "pretoken_kind": "special",
+            "vocabulary_kind": "special"
+          }
+        ]
+      },
+      "decoded": "misamban"
+    },
+    {
+      "text": "Sinulat ne ing lagyu na.",
+      "add_special_tokens": false,
+      "encoding": {
+        "normalized_text": "Sinulat ne ing lagyu na.",
+        "tokens": [
+          {
+            "token": "S",
+            "identifier": 56,
+            "start": 0,
+            "end": 1,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "character"
+          },
+          {
+            "token": "in",
+            "identifier": 1604,
+            "start": 1,
+            "end": 3,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "merge"
+          },
+          {
+            "token": "ulat",
+            "identifier": 2341,
+            "start": 3,
+            "end": 7,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "merge"
+          },
+          {
+            "token": " ",
+            "identifier": 5,
+            "start": 7,
+            "end": 8,
+            "pretoken_kind": "whitespace",
+            "vocabulary_kind": "character"
+          },
+          {
+            "token": "ne",
+            "identifier": 1663,
+            "start": 8,
+            "end": 10,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "merge"
+          },
+          {
+            "token": " ",
+            "identifier": 5,
+            "start": 10,
+            "end": 11,
+            "pretoken_kind": "whitespace",
+            "vocabulary_kind": "character"
+          },
+          {
+            "token": "ing",
+            "identifier": 1593,
+            "start": 11,
+            "end": 14,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "merge"
+          },
+          {
+            "token": " ",
+            "identifier": 5,
+            "start": 14,
+            "end": 15,
+            "pretoken_kind": "whitespace",
+            "vocabulary_kind": "character"
+          },
+          {
+            "token": "lagyu",
+            "identifier": 2375,
+            "start": 15,
+            "end": 20,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "merge"
+          },
+          {
+            "token": " ",
+            "identifier": 5,
+            "start": 20,
+            "end": 21,
+            "pretoken_kind": "whitespace",
+            "vocabulary_kind": "character"
+          },
+          {
+            "token": "na",
+            "identifier": 1611,
+            "start": 21,
+            "end": 23,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "merge"
+          },
+          {
+            "token": ".",
+            "identifier": 19,
+            "start": 23,
+            "end": 24,
+            "pretoken_kind": "punctuation",
+            "vocabulary_kind": "character"
+          }
+        ]
+      },
+      "decoded": "Sinulat ne ing lagyu na."
+    },
+    {
+      "text": "Sinulat ne ing lagyu na.",
+      "add_special_tokens": true,
+      "encoding": {
+        "normalized_text": "Sinulat ne ing lagyu na.",
+        "tokens": [
+          {
+            "token": "<s>",
+            "identifier": 2,
+            "start": 0,
+            "end": 0,
+            "pretoken_kind": "special",
+            "vocabulary_kind": "special"
+          },
+          {
+            "token": "S",
+            "identifier": 56,
+            "start": 0,
+            "end": 1,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "character"
+          },
+          {
+            "token": "in",
+            "identifier": 1604,
+            "start": 1,
+            "end": 3,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "merge"
+          },
+          {
+            "token": "ulat",
+            "identifier": 2341,
+            "start": 3,
+            "end": 7,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "merge"
+          },
+          {
+            "token": " ",
+            "identifier": 5,
+            "start": 7,
+            "end": 8,
+            "pretoken_kind": "whitespace",
+            "vocabulary_kind": "character"
+          },
+          {
+            "token": "ne",
+            "identifier": 1663,
+            "start": 8,
+            "end": 10,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "merge"
+          },
+          {
+            "token": " ",
+            "identifier": 5,
+            "start": 10,
+            "end": 11,
+            "pretoken_kind": "whitespace",
+            "vocabulary_kind": "character"
+          },
+          {
+            "token": "ing",
+            "identifier": 1593,
+            "start": 11,
+            "end": 14,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "merge"
+          },
+          {
+            "token": " ",
+            "identifier": 5,
+            "start": 14,
+            "end": 15,
+            "pretoken_kind": "whitespace",
+            "vocabulary_kind": "character"
+          },
+          {
+            "token": "lagyu",
+            "identifier": 2375,
+            "start": 15,
+            "end": 20,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "merge"
+          },
+          {
+            "token": " ",
+            "identifier": 5,
+            "start": 20,
+            "end": 21,
+            "pretoken_kind": "whitespace",
+            "vocabulary_kind": "character"
+          },
+          {
+            "token": "na",
+            "identifier": 1611,
+            "start": 21,
+            "end": 23,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "merge"
+          },
+          {
+            "token": ".",
+            "identifier": 19,
+            "start": 23,
+            "end": 24,
+            "pretoken_kind": "punctuation",
+            "vocabulary_kind": "character"
+          },
+          {
+            "token": "</s>",
+            "identifier": 3,
+            "start": 24,
+            "end": 24,
+            "pretoken_kind": "special",
+            "vocabulary_kind": "special"
+          }
+        ]
+      },
+      "decoded": "Sinulat ne ing lagyu na."
+    },
+    {
+      "text": "kaligtasan magligtas",
+      "add_special_tokens": false,
+      "encoding": {
+        "normalized_text": "kaligtasan magligtas",
+        "tokens": [
+          {
+            "token": "ka",
+            "identifier": 1597,
+            "start": 0,
+            "end": 2,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "merge"
+          },
+          {
+            "token": "ligtas",
+            "identifier": 2539,
+            "start": 2,
+            "end": 8,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "merge"
+          },
+          {
+            "token": "an",
+            "identifier": 1595,
+            "start": 8,
+            "end": 10,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "merge"
+          },
+          {
+            "token": " ",
+            "identifier": 5,
+            "start": 10,
+            "end": 11,
+            "pretoken_kind": "whitespace",
+            "vocabulary_kind": "character"
+          },
+          {
+            "token": "mag",
+            "identifier": 1794,
+            "start": 11,
+            "end": 14,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "merge"
+          },
+          {
+            "token": "ligtas",
+            "identifier": 2539,
+            "start": 14,
+            "end": 20,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "merge"
+          }
+        ]
+      },
+      "decoded": "kaligtasan magligtas"
+    },
+    {
+      "text": "kaligtasan magligtas",
+      "add_special_tokens": true,
+      "encoding": {
+        "normalized_text": "kaligtasan magligtas",
+        "tokens": [
+          {
+            "token": "<s>",
+            "identifier": 2,
+            "start": 0,
+            "end": 0,
+            "pretoken_kind": "special",
+            "vocabulary_kind": "special"
+          },
+          {
+            "token": "ka",
+            "identifier": 1597,
+            "start": 0,
+            "end": 2,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "merge"
+          },
+          {
+            "token": "ligtas",
+            "identifier": 2539,
+            "start": 2,
+            "end": 8,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "merge"
+          },
+          {
+            "token": "an",
+            "identifier": 1595,
+            "start": 8,
+            "end": 10,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "merge"
+          },
+          {
+            "token": " ",
+            "identifier": 5,
+            "start": 10,
+            "end": 11,
+            "pretoken_kind": "whitespace",
+            "vocabulary_kind": "character"
+          },
+          {
+            "token": "mag",
+            "identifier": 1794,
+            "start": 11,
+            "end": 14,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "merge"
+          },
+          {
+            "token": "ligtas",
+            "identifier": 2539,
+            "start": 14,
+            "end": 20,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "merge"
+          },
+          {
+            "token": "</s>",
+            "identifier": 3,
+            "start": 20,
+            "end": 20,
+            "pretoken_kind": "special",
+            "vocabulary_kind": "special"
+          }
+        ]
+      },
+      "decoded": "kaligtasan magligtas"
+    },
+    {
+      "text": "Mas\u00e1nting! \u00f1",
+      "add_special_tokens": false,
+      "encoding": {
+        "normalized_text": "Mas\u00e1nting! \u00f1",
+        "tokens": [
+          {
+            "token": "Mas",
+            "identifier": 3701,
+            "start": 0,
+            "end": 3,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "merge"
+          },
+          {
+            "token": "\u00e1n",
+            "identifier": 2019,
+            "start": 3,
+            "end": 5,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "merge"
+          },
+          {
+            "token": "ting",
+            "identifier": 1783,
+            "start": 5,
+            "end": 9,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "merge"
+          },
+          {
+            "token": "!",
+            "identifier": 6,
+            "start": 9,
+            "end": 10,
+            "pretoken_kind": "punctuation",
+            "vocabulary_kind": "character"
+          },
+          {
+            "token": " ",
+            "identifier": 5,
+            "start": 10,
+            "end": 11,
+            "pretoken_kind": "whitespace",
+            "vocabulary_kind": "character"
+          },
+          {
+            "token": "\u00f1",
+            "identifier": 168,
+            "start": 11,
+            "end": 12,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "character"
+          }
+        ]
+      },
+      "decoded": "Mas\u00e1nting! \u00f1"
+    },
+    {
+      "text": "Mas\u00e1nting! \u00f1",
+      "add_special_tokens": true,
+      "encoding": {
+        "normalized_text": "Mas\u00e1nting! \u00f1",
+        "tokens": [
+          {
+            "token": "<s>",
+            "identifier": 2,
+            "start": 0,
+            "end": 0,
+            "pretoken_kind": "special",
+            "vocabulary_kind": "special"
+          },
+          {
+            "token": "Mas",
+            "identifier": 3701,
+            "start": 0,
+            "end": 3,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "merge"
+          },
+          {
+            "token": "\u00e1n",
+            "identifier": 2019,
+            "start": 3,
+            "end": 5,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "merge"
+          },
+          {
+            "token": "ting",
+            "identifier": 1783,
+            "start": 5,
+            "end": 9,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "merge"
+          },
+          {
+            "token": "!",
+            "identifier": 6,
+            "start": 9,
+            "end": 10,
+            "pretoken_kind": "punctuation",
+            "vocabulary_kind": "character"
+          },
+          {
+            "token": " ",
+            "identifier": 5,
+            "start": 10,
+            "end": 11,
+            "pretoken_kind": "whitespace",
+            "vocabulary_kind": "character"
+          },
+          {
+            "token": "\u00f1",
+            "identifier": 168,
+            "start": 11,
+            "end": 12,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "character"
+          },
+          {
+            "token": "</s>",
+            "identifier": 3,
+            "start": 12,
+            "end": 12,
+            "pretoken_kind": "special",
+            "vocabulary_kind": "special"
+          }
+        ]
+      },
+      "decoded": "Mas\u00e1nting! \u00f1"
+    },
+    {
+      "text": "Masa\u0301nting!",
+      "add_special_tokens": false,
+      "encoding": {
+        "normalized_text": "Mas\u00e1nting!",
+        "tokens": [
+          {
+            "token": "Mas",
+            "identifier": 3701,
+            "start": 0,
+            "end": 3,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "merge"
+          },
+          {
+            "token": "\u00e1n",
+            "identifier": 2019,
+            "start": 3,
+            "end": 5,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "merge"
+          },
+          {
+            "token": "ting",
+            "identifier": 1783,
+            "start": 5,
+            "end": 9,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "merge"
+          },
+          {
+            "token": "!",
+            "identifier": 6,
+            "start": 9,
+            "end": 10,
+            "pretoken_kind": "punctuation",
+            "vocabulary_kind": "character"
+          }
+        ]
+      },
+      "decoded": "Mas\u00e1nting!"
+    },
+    {
+      "text": "Masa\u0301nting!",
+      "add_special_tokens": true,
+      "encoding": {
+        "normalized_text": "Mas\u00e1nting!",
+        "tokens": [
+          {
+            "token": "<s>",
+            "identifier": 2,
+            "start": 0,
+            "end": 0,
+            "pretoken_kind": "special",
+            "vocabulary_kind": "special"
+          },
+          {
+            "token": "Mas",
+            "identifier": 3701,
+            "start": 0,
+            "end": 3,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "merge"
+          },
+          {
+            "token": "\u00e1n",
+            "identifier": 2019,
+            "start": 3,
+            "end": 5,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "merge"
+          },
+          {
+            "token": "ting",
+            "identifier": 1783,
+            "start": 5,
+            "end": 9,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "merge"
+          },
+          {
+            "token": "!",
+            "identifier": 6,
+            "start": 9,
+            "end": 10,
+            "pretoken_kind": "punctuation",
+            "vocabulary_kind": "character"
+          },
+          {
+            "token": "</s>",
+            "identifier": 3,
+            "start": 10,
+            "end": 10,
+            "pretoken_kind": "special",
+            "vocabulary_kind": "special"
+          }
+        ]
+      },
+      "decoded": "Mas\u00e1nting!"
+    },
+    {
+      "text": "a  b\r\n123\t!",
+      "add_special_tokens": false,
+      "encoding": {
+        "normalized_text": "a  b\r\n123\t!",
+        "tokens": [
+          {
+            "token": "a",
+            "identifier": 70,
+            "start": 0,
+            "end": 1,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "character"
+          },
+          {
+            "token": " ",
+            "identifier": 5,
+            "start": 1,
+            "end": 2,
+            "pretoken_kind": "whitespace",
+            "vocabulary_kind": "character"
+          },
+          {
+            "token": " ",
+            "identifier": 5,
+            "start": 2,
+            "end": 3,
+            "pretoken_kind": "whitespace",
+            "vocabulary_kind": "character"
+          },
+          {
+            "token": "b",
+            "identifier": 71,
+            "start": 3,
+            "end": 4,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "character"
+          },
+          {
+            "token": "<unk>",
+            "identifier": 1,
+            "start": 4,
+            "end": 5,
+            "pretoken_kind": "whitespace",
+            "vocabulary_kind": "special"
+          },
+          {
+            "token": "\n",
+            "identifier": 4,
+            "start": 5,
+            "end": 6,
+            "pretoken_kind": "whitespace",
+            "vocabulary_kind": "character"
+          },
+          {
+            "token": "12",
+            "identifier": 1985,
+            "start": 6,
+            "end": 8,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "merge"
+          },
+          {
+            "token": "3",
+            "identifier": 24,
+            "start": 8,
+            "end": 9,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "character"
+          },
+          {
+            "token": "<unk>",
+            "identifier": 1,
+            "start": 9,
+            "end": 10,
+            "pretoken_kind": "whitespace",
+            "vocabulary_kind": "special"
+          },
+          {
+            "token": "!",
+            "identifier": 6,
+            "start": 10,
+            "end": 11,
+            "pretoken_kind": "punctuation",
+            "vocabulary_kind": "character"
+          }
+        ]
+      },
+      "decoded": "a  b\ufffd\n123\ufffd!"
+    },
+    {
+      "text": "a  b\r\n123\t!",
+      "add_special_tokens": true,
+      "encoding": {
+        "normalized_text": "a  b\r\n123\t!",
+        "tokens": [
+          {
+            "token": "<s>",
+            "identifier": 2,
+            "start": 0,
+            "end": 0,
+            "pretoken_kind": "special",
+            "vocabulary_kind": "special"
+          },
+          {
+            "token": "a",
+            "identifier": 70,
+            "start": 0,
+            "end": 1,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "character"
+          },
+          {
+            "token": " ",
+            "identifier": 5,
+            "start": 1,
+            "end": 2,
+            "pretoken_kind": "whitespace",
+            "vocabulary_kind": "character"
+          },
+          {
+            "token": " ",
+            "identifier": 5,
+            "start": 2,
+            "end": 3,
+            "pretoken_kind": "whitespace",
+            "vocabulary_kind": "character"
+          },
+          {
+            "token": "b",
+            "identifier": 71,
+            "start": 3,
+            "end": 4,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "character"
+          },
+          {
+            "token": "<unk>",
+            "identifier": 1,
+            "start": 4,
+            "end": 5,
+            "pretoken_kind": "whitespace",
+            "vocabulary_kind": "special"
+          },
+          {
+            "token": "\n",
+            "identifier": 4,
+            "start": 5,
+            "end": 6,
+            "pretoken_kind": "whitespace",
+            "vocabulary_kind": "character"
+          },
+          {
+            "token": "12",
+            "identifier": 1985,
+            "start": 6,
+            "end": 8,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "merge"
+          },
+          {
+            "token": "3",
+            "identifier": 24,
+            "start": 8,
+            "end": 9,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "character"
+          },
+          {
+            "token": "<unk>",
+            "identifier": 1,
+            "start": 9,
+            "end": 10,
+            "pretoken_kind": "whitespace",
+            "vocabulary_kind": "special"
+          },
+          {
+            "token": "!",
+            "identifier": 6,
+            "start": 10,
+            "end": 11,
+            "pretoken_kind": "punctuation",
+            "vocabulary_kind": "character"
+          },
+          {
+            "token": "</s>",
+            "identifier": 3,
+            "start": 11,
+            "end": 11,
+            "pretoken_kind": "special",
+            "vocabulary_kind": "special"
+          }
+        ]
+      },
+      "decoded": "a  b\ufffd\n123\ufffd!"
+    },
+    {
+      "text": "ma-sulat d'atang",
+      "add_special_tokens": false,
+      "encoding": {
+        "normalized_text": "ma-sulat d'atang",
+        "tokens": [
+          {
+            "token": "ma-",
+            "identifier": 5325,
+            "start": 0,
+            "end": 3,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "merge"
+          },
+          {
+            "token": "sulat",
+            "identifier": 2197,
+            "start": 3,
+            "end": 8,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "merge"
+          },
+          {
+            "token": " ",
+            "identifier": 5,
+            "start": 8,
+            "end": 9,
+            "pretoken_kind": "whitespace",
+            "vocabulary_kind": "character"
+          },
+          {
+            "token": "d'",
+            "identifier": 4803,
+            "start": 9,
+            "end": 11,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "merge"
+          },
+          {
+            "token": "atang",
+            "identifier": 2160,
+            "start": 11,
+            "end": 16,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "merge"
+          }
+        ]
+      },
+      "decoded": "ma-sulat d'atang"
+    },
+    {
+      "text": "ma-sulat d'atang",
+      "add_special_tokens": true,
+      "encoding": {
+        "normalized_text": "ma-sulat d'atang",
+        "tokens": [
+          {
+            "token": "<s>",
+            "identifier": 2,
+            "start": 0,
+            "end": 0,
+            "pretoken_kind": "special",
+            "vocabulary_kind": "special"
+          },
+          {
+            "token": "ma-",
+            "identifier": 5325,
+            "start": 0,
+            "end": 3,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "merge"
+          },
+          {
+            "token": "sulat",
+            "identifier": 2197,
+            "start": 3,
+            "end": 8,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "merge"
+          },
+          {
+            "token": " ",
+            "identifier": 5,
+            "start": 8,
+            "end": 9,
+            "pretoken_kind": "whitespace",
+            "vocabulary_kind": "character"
+          },
+          {
+            "token": "d'",
+            "identifier": 4803,
+            "start": 9,
+            "end": 11,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "merge"
+          },
+          {
+            "token": "atang",
+            "identifier": 2160,
+            "start": 11,
+            "end": 16,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "merge"
+          },
+          {
+            "token": "</s>",
+            "identifier": 3,
+            "start": 16,
+            "end": 16,
+            "pretoken_kind": "special",
+            "vocabulary_kind": "special"
+          }
+        ]
+      },
+      "decoded": "ma-sulat d'atang"
+    },
+    {
+      "text": "\ud83d\ude42\udbff\udfff",
+      "add_special_tokens": false,
+      "encoding": {
+        "normalized_text": "\ud83d\ude42\udbff\udfff",
+        "tokens": [
+          {
+            "token": "\ud83d\ude42",
+            "identifier": 1588,
+            "start": 0,
+            "end": 1,
+            "pretoken_kind": "symbol",
+            "vocabulary_kind": "character"
+          },
+          {
+            "token": "<unk>",
+            "identifier": 1,
+            "start": 1,
+            "end": 2,
+            "pretoken_kind": "symbol",
+            "vocabulary_kind": "special"
+          }
+        ]
+      },
+      "decoded": "\ud83d\ude42\ufffd"
+    },
+    {
+      "text": "\ud83d\ude42\udbff\udfff",
+      "add_special_tokens": true,
+      "encoding": {
+        "normalized_text": "\ud83d\ude42\udbff\udfff",
+        "tokens": [
+          {
+            "token": "<s>",
+            "identifier": 2,
+            "start": 0,
+            "end": 0,
+            "pretoken_kind": "special",
+            "vocabulary_kind": "special"
+          },
+          {
+            "token": "\ud83d\ude42",
+            "identifier": 1588,
+            "start": 0,
+            "end": 1,
+            "pretoken_kind": "symbol",
+            "vocabulary_kind": "character"
+          },
+          {
+            "token": "<unk>",
+            "identifier": 1,
+            "start": 1,
+            "end": 2,
+            "pretoken_kind": "symbol",
+            "vocabulary_kind": "special"
+          },
+          {
+            "token": "</s>",
+            "identifier": 3,
+            "start": 2,
+            "end": 2,
+            "pretoken_kind": "special",
+            "vocabulary_kind": "special"
+          }
+        ]
+      },
+      "decoded": "\ud83d\ude42\ufffd"
+    },
+    {
+      "text": "<s> text </s>",
+      "add_special_tokens": false,
+      "encoding": {
+        "normalized_text": "<s> text </s>",
+        "tokens": [
+          {
+            "token": "<",
+            "identifier": 33,
+            "start": 0,
+            "end": 1,
+            "pretoken_kind": "symbol",
+            "vocabulary_kind": "character"
+          },
+          {
+            "token": "s",
+            "identifier": 88,
+            "start": 1,
+            "end": 2,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "character"
+          },
+          {
+            "token": ">",
+            "identifier": 35,
+            "start": 2,
+            "end": 3,
+            "pretoken_kind": "symbol",
+            "vocabulary_kind": "character"
+          },
+          {
+            "token": " ",
+            "identifier": 5,
+            "start": 3,
+            "end": 4,
+            "pretoken_kind": "whitespace",
+            "vocabulary_kind": "character"
+          },
+          {
+            "token": "tex",
+            "identifier": 5251,
+            "start": 4,
+            "end": 7,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "merge"
+          },
+          {
+            "token": "t",
+            "identifier": 89,
+            "start": 7,
+            "end": 8,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "character"
+          },
+          {
+            "token": " ",
+            "identifier": 5,
+            "start": 8,
+            "end": 9,
+            "pretoken_kind": "whitespace",
+            "vocabulary_kind": "character"
+          },
+          {
+            "token": "<",
+            "identifier": 33,
+            "start": 9,
+            "end": 10,
+            "pretoken_kind": "symbol",
+            "vocabulary_kind": "character"
+          },
+          {
+            "token": "/",
+            "identifier": 20,
+            "start": 10,
+            "end": 11,
+            "pretoken_kind": "punctuation",
+            "vocabulary_kind": "character"
+          },
+          {
+            "token": "s",
+            "identifier": 88,
+            "start": 11,
+            "end": 12,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "character"
+          },
+          {
+            "token": ">",
+            "identifier": 35,
+            "start": 12,
+            "end": 13,
+            "pretoken_kind": "symbol",
+            "vocabulary_kind": "character"
+          }
+        ]
+      },
+      "decoded": "<s> text </s>"
+    },
+    {
+      "text": "<s> text </s>",
+      "add_special_tokens": true,
+      "encoding": {
+        "normalized_text": "<s> text </s>",
+        "tokens": [
+          {
+            "token": "<s>",
+            "identifier": 2,
+            "start": 0,
+            "end": 0,
+            "pretoken_kind": "special",
+            "vocabulary_kind": "special"
+          },
+          {
+            "token": "<",
+            "identifier": 33,
+            "start": 0,
+            "end": 1,
+            "pretoken_kind": "symbol",
+            "vocabulary_kind": "character"
+          },
+          {
+            "token": "s",
+            "identifier": 88,
+            "start": 1,
+            "end": 2,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "character"
+          },
+          {
+            "token": ">",
+            "identifier": 35,
+            "start": 2,
+            "end": 3,
+            "pretoken_kind": "symbol",
+            "vocabulary_kind": "character"
+          },
+          {
+            "token": " ",
+            "identifier": 5,
+            "start": 3,
+            "end": 4,
+            "pretoken_kind": "whitespace",
+            "vocabulary_kind": "character"
+          },
+          {
+            "token": "tex",
+            "identifier": 5251,
+            "start": 4,
+            "end": 7,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "merge"
+          },
+          {
+            "token": "t",
+            "identifier": 89,
+            "start": 7,
+            "end": 8,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "character"
+          },
+          {
+            "token": " ",
+            "identifier": 5,
+            "start": 8,
+            "end": 9,
+            "pretoken_kind": "whitespace",
+            "vocabulary_kind": "character"
+          },
+          {
+            "token": "<",
+            "identifier": 33,
+            "start": 9,
+            "end": 10,
+            "pretoken_kind": "symbol",
+            "vocabulary_kind": "character"
+          },
+          {
+            "token": "/",
+            "identifier": 20,
+            "start": 10,
+            "end": 11,
+            "pretoken_kind": "punctuation",
+            "vocabulary_kind": "character"
+          },
+          {
+            "token": "s",
+            "identifier": 88,
+            "start": 11,
+            "end": 12,
+            "pretoken_kind": "word",
+            "vocabulary_kind": "character"
+          },
+          {
+            "token": ">",
+            "identifier": 35,
+            "start": 12,
+            "end": 13,
+            "pretoken_kind": "symbol",
+            "vocabulary_kind": "character"
+          },
+          {
+            "token": "</s>",
+            "identifier": 3,
+            "start": 13,
+            "end": 13,
+            "pretoken_kind": "special",
+            "vocabulary_kind": "special"
+          }
+        ]
+      },
+      "decoded": "<s> text </s>"
+    }
+  ]
+}

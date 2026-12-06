@@ -55,3 +55,20 @@ def test_weighted_training_rejects_invalid_inputs() -> None:
         assert str(error) == "crossing penalty must be non-negative"
     else:
         raise AssertionError("negative crossing penalty should have been rejected")
+
+
+def test_negative_score_is_eligible_but_protected_occurrences_never_merge() -> None:
+    prepared = [PreparedSequence("ab", (1,), "word", 100), PreparedSequence("ab", (), "word", 1)]
+    trainer = WeightedMorphBPETrainer(prepared, 32)
+    models, report = trainer.train([7])
+    assert models[7].merges[0].result == "ab"
+    assert report["selected_merge_samples"][0]["weighted_score"] == -3199
+    assert [symbol.text for symbol in trainer.sequences[0].symbols] == ["a", "b"]
+
+
+def test_weighted_ties_and_repeated_training_are_deterministic() -> None:
+    prepared = [PreparedSequence("ab", (), "word", 1), PreparedSequence("ac", (), "word", 1)]
+    first, _ = WeightedMorphBPETrainer(prepared, 32).train([8])
+    second, _ = WeightedMorphBPETrainer(list(reversed(prepared)), 32).train([8])
+    assert first[8].to_dict() == second[8].to_dict()
+    assert first[8].merges[0].result == "ab"

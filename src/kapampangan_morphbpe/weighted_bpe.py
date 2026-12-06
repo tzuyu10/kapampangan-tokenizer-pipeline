@@ -127,6 +127,8 @@ class WeightedMorphBPETrainer:
         return self.allowed_counts[pair] - self.crossing_penalty * self.crossing_counts[pair]
 
     def _push(self, pair: Pair) -> None:
+        # Eligibility depends on allowed occurrences, not a positive score.
+        # Negative scores still compete; ties favor allowed count then UTF-8 bytes.
         allowed = self.allowed_counts[pair]
         if allowed <= 0:
             return
@@ -144,6 +146,7 @@ class WeightedMorphBPETrainer:
         )
 
     def _register(self, sequence_id: int) -> None:
+        # A unique surface represents frequency occurrences, not one observation.
         sequence = self.sequences[sequence_id]
         allowed, crossing = _sequence_pair_counts(sequence)
         self.sequence_allowed_counts[sequence_id] = allowed

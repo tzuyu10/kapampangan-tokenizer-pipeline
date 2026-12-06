@@ -1,5 +1,5 @@
-"""Independent paper-defined Kapampangan MorphBPE tokenizer."""
+"""Expanded morphology and penalty-weighted Kapampangan BPE."""
 
-from .constants import DATASET_FINGERPRINT, PACKAGE_VERSION
+from .constants import PACKAGE_VERSION
 
-__all__ = ["DATASET_FINGERPRINT", "PACKAGE_VERSION"]
+__all__ = ["PACKAGE_VERSION"]

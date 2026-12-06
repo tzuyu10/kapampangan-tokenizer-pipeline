@@ -1,332 +1,122 @@
-# Kapampangan MorphBPE
+# Kapampangan MorphBPE: tokenizer presentation
 
-Independent implementation and completed train/validation run of the
-three-stage tokenizer in `G4-THESIS-PROPOSAL-REVISED.pdf`:
+This branch showcases **expanded v4 morphological segmentation**, **penalty-weighted
+BPE training**, and **lexicon-free runtime tokenization**. The separate web app
+runs on the other presentation device; it is intentionally absent here.
 
-1. deterministic NFC pre-tokenization;
-2. training-only lexicon-guided Kapampangan morphological segmentation; and
-3. character-initialized BPE that cannot merge across protected training
-   morpheme boundaries.
+The included deployed **penalty-32** artifact has **6,080 vocabulary entries** and
+**4,488 merges**. It is copied unchanged from the source web app. This cleanup
+does not select a new winner, validate linguistic accuracy, or retrain that model.
+See [provenance](docs/PROVENANCE.md) and [morphology evidence](docs/MORPHOLOGY_EVIDENCE.md).
 
-The selected tokenizer has **6,080 vocabulary entries**, **4,488 merges**, and
-artifact fingerprint
-`d3974f566756314f961a678a6bbf665a4ed3ecd2e64a82826c01950aa3e0e14e`.
-Its standalone runtime uses only normalization, pre-tokenization, vocabulary,
-merge rules, and special tokens. It never loads the training lexicon or corpus.
+## Run offline from the checkout
 
-## Evidence status
-
-Training and validation-only selection are complete. Morphology references are
-not human-validated, so validation FR/MBF1/MCF1/distance values are provisional
-development proxies, not formal thesis results. Held-out evaluation, the native
-NLLB tokenizer comparison, NLLB-200 download/fine-tuning, BLEU, chrF++, and
-statistical tests were deliberately not performed.
-
-## Setup from scratch (Windows)
-
-Prerequisites:
-
-- Python 3.11 or newer
-- `uv`
-- Rust and Cargo (required to build the PyO3 segmenter)
-- The external corpus only if you will reproduce training or validation
-
-Clone the repository and select the project branch after it has been pushed:
+Python 3.11+ only: no Rust, Node, ML libraries, corpus download, or install needed.
+Run these commands from this directory in PowerShell:
 
 ```powershell
-git clone https://github.com/tzuyu10/kapampangan-tokenizer-pipeline.git
-cd kapampangan-tokenizer-pipeline
-git switch feat/kapampangan-morphbpe
+$env:PYTHONPATH = "$PWD\src"
+python -m kapampangan_morphbpe validate-artifact --artifact artifacts/morphbpe-penalty32
+python -m kapampangan_morphbpe tokenize --artifact artifacts/morphbpe-penalty32 --text "misamban sulat"
+python examples/walkthrough.py
 ```
 
-Create the environment and install the locked dependencies:
+The walkthrough creates `runs/demo/`: synthetic inputs, a protected training
+stream, and a tiny toy artifact. It refuses an existing output directory; for a
+repeat use `--output-dir runs/demo-2`. It prints morphology, penalty scores, toy
+training output, and output from the unchanged deployed model side by side.
+**Synthetic demonstrations are not linguistic gold or thesis results.**
 
-```powershell
-uv venv .venv
-uv pip install --python .venv\Scripts\python.exe -r requirements-lock.txt
-uv pip install --python .venv\Scripts\python.exe -e .
-```
+Optional installation: `python -m pip install .` enables the equivalent
+`kapampangan-morphbpe` command. Installation needs setuptools; source-checkout
+execution above needs only the standard library. The wheel contains both Python
+packages; pass the artifact directory explicitly (artifacts stay in the checkout).
 
-The editable install builds the PyO3 Rust segmenter with pinned maturin. The
-project is CPU-only. Define the CLI path for the commands below:
+## Presentation reading order
 
-```powershell
-$K = '.\.venv\Scripts\kapampangan-morphbpe.exe'
-```
+| Step | Code | What to explain |
+|---|---|---|
+| 1 | `src/kapampangan_morphbpe/pretokenizer.py` | NFC, whitespace, punctuation, original-surface spans |
+| 2 | `src/kapampangan_morphbpe/morphology_v4.py` | Root evidence, affixes, ambiguity, surface and underlying morphemes |
+| 3 | `src/kapampangan_morphbpe/prepare.py` | Training words become frequency-weighted sequences with protected boundaries |
+| 4 | `src/kapampangan_morphbpe/weighted_bpe.py` | Allowed/crossing counts, penalty, ranked merge selection |
+| 5 | `src/kapampangan_morphbpe/artifact.py` | Vocabulary, merge ranks, manifests, checksums |
+| 6 | `src/kapampangan_morphbpe_runtime/tokenizer.py` | Inference from the learned artifact, no morphology lookup |
 
-Validate the committed standalone artifact without the external corpus:
+`bpe.py` retains model types and the constrained trainer as the zero-penalty
+reference used by tests, not a separate research experiment. Historical model
+sweeps, translation code, original Rust analyzer, and web app are not included.
 
-```powershell
-& $K validate-artifact --artifact .\artifacts\selected-tokenizer
-```
-
-Run a first tokenization test:
-
-```powershell
-& $K tokenize --artifact .\artifacts\selected-tokenizer --text "Masánting! ñ"
-```
-
-The output includes normalized text, token strings, token IDs, token kinds,
-and offsets. `tokenize` accepts raw text; do not run `segment` first.
-
-For optional local validation:
-
-```powershell
-& .\.venv\Scripts\pytest.exe -q -p no:cacheprovider --basetemp=.test-tmp
-& .\.venv\Scripts\ruff.exe check src runtime tests scripts
-```
-
-See `requirements-lock.txt` and `docs/REPRODUCIBILITY.md` for the pinned
-environment and complete reproduction sequence.
-
-## Handoff for other agents
-
-This repository contains the tokenizer implementation and selected runtime
-artifact, but not the immutable source corpus. The current Windows machine
-stores the corpus at:
-
-```powershell
-$D = 'D:\DevTools\KapampanganTokenizer\kapampangan-general-corpus-v1'
-$Z = 'D:\DevTools\KapampanganTokenizer\kapampangan-general-corpus-v1.zip'
-```
-
-These paths are machine-specific examples. On another machine, set `$D` to the
-directory containing `metadata/dataset-manifest.json` and the `data/` folder.
-Every dataset command accepts `--dataset-root`; no command should rely on a
-hidden default path.
-
-The corpus ZIP and directory are external dependencies for dataset
-verification, lexicon construction, training preparation, and validation. They
-are not needed by the standalone runtime, which only reads
-`artifacts/selected-tokenizer/`.
-
-### Reproduce the derived training state
-
-The following creates the intentionally uncommitted, dataset-derived files:
-
-```powershell
-$K = '.\.venv\Scripts\kapampangan-morphbpe.exe'
-
-& $K verify-dataset --dataset-root $D --output .\reports\dataset-verification-local.json
-& $K build-lexicon --dataset-root $D --output-dir .\resources
-& $K prepare-training --dataset-root $D `
-  --lexicon .\resources\training-lexicon.json `
-  --output-dir .\runs\prepared --engine rust
-```
-
-Use `docs/REPRODUCIBILITY.md` for the complete candidate-training and
-validation sequence. Do not parse or train on `data/test.csv`.
-
-### Files intentionally absent from the baseline commit
-
-- `resources/training-lexicon.json` and its manifest: derived from the corpus;
-  add only in a private repository or after redistribution rights are cleared.
-- `artifacts/candidates/` and `artifacts/determinism-rebuild/`: reproducible
-  intermediate outputs; the selected artifact is already included.
-- `runs/`: generated training streams.
-- `.venv/`, `target/`, and `*.pyd`: local environments and build products.
-- `AGENT_CONTEXT.md`: machine-local agent handoff and intentionally untracked.
-
-If the derived lexicon is approved for a private commit, add it explicitly:
-
-```powershell
-git add resources/training-lexicon.json resources/training-lexicon-manifest.json
-git commit -m "Add derived training lexicon"
-```
-
-Agents should preserve the dataset fingerprint, keep the corpus outside the
-repository, and avoid pushing unless the repository owner explicitly requests
-it.
-
-## CLI
+## What the penalty actually does
 
 ```text
-verify-dataset          build-lexicon
-segment                 verify-segmentation-parity
-prepare-training        freeze-candidates
-train-candidates        evaluate-validation
-select-candidate        finalize-tokenizer
-tokenize                decode
-compare-tokenizers
-inspect-artifact        validate-artifact
-verify-runtime-independence
-export-nllb-contract
+score(pair) = allowed_frequency(pair) - crossing_penalty * crossing_frequency(pair)
 ```
 
-Every command accepts explicit paths. A complete copy/paste Windows sequence is
-in `docs/REPRODUCIBILITY.md`; the Colab workflow is
-`notebooks/tokenizer-training-colab.ipynb`.
+Counts are occurrence-weighted. With allowed=120 and crossing=100, `ab` scores
+120 at penalty 0 but -3,080 at penalty 32. A competing `bx` with allowed=120 and
+crossing=0 scores 120 in both cases. The penalty changes which pair is learned first.
 
-Example runtime use:
+- Training merges only allowed occurrences, never occurrences crossing a protected boundary.
+- Negative scores are eligible when an allowed occurrence remains: penalty is ranking, not a cutoff.
+- Ties use allowed frequency, then UTF-8 lexical pair order, deterministically.
+- Penalty zero equals **constrained BPE**. It is not plain BPE when boundaries remain protected.
+- Runtime has neither these boundaries nor the lexicon. It applies learned merges by rank;
+  training protection does **not** guarantee correct unseen-word morpheme boundaries.
+- The web app's step trace shows runtime BPE merges, not training-time morphological analysis.
+
+## Inspect each stage
+
+Run the walkthrough first to create the synthetic lexicon and prepared stream:
 
 ```powershell
-.\.venv\Scripts\kapampangan-morphbpe.exe tokenize `
-  --artifact .\artifacts\selected-tokenizer `
-  --text "Masánting! ñ"
+python -m kapampangan_morphbpe pretokenize --text "misamban sulat!"
+python -m kapampangan_morphbpe segment --lexicon runs/demo/inputs/lexicon.json --text "misamban"
+python -m kapampangan_morphbpe prepare-training --dataset-root runs/demo/inputs --lexicon runs/demo/inputs/lexicon.json --output-dir runs/prepared-cli
+python -m kapampangan_morphbpe train --prepared runs/prepared-cli/training-stream.jsonl --crossing-penalty 32 --vocab-size 20 --output runs/toy-cli
+python -m kapampangan_morphbpe validate-artifact --artifact runs/toy-cli
+python -m kapampangan_morphbpe tokenize --artifact runs/toy-cli --text "misamban"
+python -m kapampangan_morphbpe decode --artifact artifacts/morphbpe-penalty32 2 3
 ```
 
-To inspect morphology for one raw word or a sentence, the training lexicon is
-required:
+`segment` reports surface `mi + samba + n`, underlying `mi- + samba + -an`,
+and protected character offsets `[2, 7]` for the supplied fixture. The final
+decode example contains only BOS/EOS, so it returns empty text; replace `2 3`
+with IDs returned by `tokenize` to decode those tokens.
+
+Training defaults to penalty 32 and vocabulary 6,080. A small corpus may not
+reach that size; the command fails explicitly without exporting a smaller model.
+Output directories must be new, preventing accidental artifact overwrite.
+
+### External full-training inputs
+
+- Preparation reads only `<dataset-root>/data/train.csv`, with `id,text` headers
+  and unique nonempty IDs. Text is NFC-normalized. Validation and test are never opened.
+- Supply a fingerprinted lexicon with `roots`, `compounds`, and `spelling_variants`.
+  Entries use `comparison_key`; compounds require `operational: true`.
+  `lexicon_fingerprint` is SHA-256 of sorted compact UTF-8 JSON excluding that field.
+- Prepared JSONL stores `surface`, `protected_boundaries`, `kind`, and `frequency`.
+  If its sibling `training-stream-manifest.json` exists, training verifies its
+  fingerprint and stream hash. Without it, training records the stream hash but
+  cannot attest the origin or split of manually supplied records.
+- Reproducing the deployed model requires its exact frozen training stream and
+  controls, not merely rerunning the synthetic walkthrough. Input rights and
+  research approval remain separate; no private corpus or lexicon is bundled.
+
+## Limitations and checks
+
+Unknown characters use the original model's `<unk>` behavior, not byte fallback;
+their decoding may be replacement characters. NFC is not original-text recovery.
+Morphological ambiguity leaves the word unsplit rather than inventing one analysis.
+Historical evidence contains provisional/non-gold references and is not upgraded by this branch.
 
 ```powershell
-& $K segment `
-  --lexicon .\resources\training-lexicon.json `
-  --text "Kasulatan ya."
+python -m pip install ".[dev]"
+python -m pytest
+python -m ruff check src tests examples scripts
+python -m mypy
 ```
 
-A single pretoken retains the word-level segmentation response. Multi-pretoken
-text returns normalized text, a `||`-delimited display, and lossless pretokens
-with offsets; word pretokens contain an `analysis`, while whitespace,
-punctuation, and symbols have `analysis: null`.
-
-`segment` and `tokenize` are separate views of the pipeline. Morphology is
-used during training before BPE learning. The artifact-only `tokenize` command
-is the paper-aligned standard runtime and does not load the lexicon. Use `prop`
-for the primary matched comparison at any trained size:
-
-```powershell
-prop 6k original "text or sentence"
-prop 8k original "text or sentence"
-prop 16k original "text or sentence"
-
-prop 6k experimental "text or sentence"
-prop 8k experimental "text or sentence"
-prop 16k experimental "text or sentence"
-```
-
-`prop` runs both the Plain-BPE artifact and MorphBPE-trained artifact through
-the same ordinary, lexicon-free BPE runtime. Morphology affects MorphBPE merge
-learning only. The optional text defaults to `kabukasan`.
-
-The `prop`, `comp`, and `prop2` shortcuts print a compact human-readable view:
-
-```text
-kabukasan
-  MorphBPE  3 | ka + bukas + an
-  Plain BPE 2 | kabu + kasan
-              | fertility morph 3.00 plain 2.00
-```
-
-For sentences, `|` separates input words and `+` separates subword pieces
-inside a word. Fertility is the number of word-subword tokens divided by the
-number of input word pretokens. The underlying comparison data remains
-unchanged; use the explicit `compare-tokenizers` command when full JSON with
-IDs, offsets, artifact fingerprints, and morphology diagnostics is required.
-
-An isolated training-only boundary-safe extension is available through `prop2`:
-
-```powershell
-prop2 6k "kabukasan"
-prop2 8k "kabukasan"
-prop2 16k "kabukasan"
-```
-
-`prop2` also uses ordinary artifact-only BPE inference and loads no lexicon at
-runtime. Its trainer defers merges that would cross the five frozen word forms
-whose boundaries changed under the source-adjudicated experiment. All three
-artifacts emit `ka + bukas + an` for `kabukasan`. This is an explicitly labelled
-extension with a closed-set guarantee, not the primary MorphBPE paper
-replication and not a claim about unseen words. See
-`experiments/boundary_safe_v1/README.md` for construction and diagnostics.
-
-The full-corpus conservative source-reconciliation experiment is available as
-`v2prop` (source-enriched MorphBPE with standard runtime) and `v2prop2`
-(boundary-safe extension with standard runtime):
-
-```powershell
-v2prop 6k "sinulat"
-v2prop 8k "sinulat"
-v2prop 16k "sinulat"
-
-v2prop2 6k "sinulat"
-v2prop2 8k "sinulat"
-v2prop2 16k "sinulat"
-```
-
-At all three sizes, `v2prop2` emits `s + in + ulat`, `S + in + ulat`, and
-`ka + bukas + an`. Its hard exact guarantee covers only lowercase/title-case
-variants of those two required regressions; all 1,197 externally
-relationship-supported derivations are
-reported as a measurement list, not a simultaneous guarantee. Keep `prop` as
-the paper-replication baseline, treat `v2prop` as the source-enriched
-experimental condition, and report `v2prop2` separately as an extension. See
-`experiments/source_adjudicated_v2/README.md` for the frozen evidence policy,
-artifacts, limitations, and reproduction commands.
-
-The weighted v3 extension removes the v2 word-specific guarantee and applies a
-general boundary-conflict penalty to every merge candidate:
-
-```text
-score(pair) = allowed_frequency - penalty * crossing_frequency
-```
-
-Use `v3prop` with a vocabulary size, one of the frozen penalties 1/2/4/8, and
-optional quoted text:
-
-```powershell
-v3prop 6k 1 "sumulat"
-v3prop 8k 2 "Sumulat ako ng tula"
-v3prop 8k 4 "sinulat at kabukasan"
-v3prop 16k 8 "sumulat"
-```
-
-V3 contains no surface-form override or hard runtime guarantee. It retains
-ordinary lexicon-free BPE inference and must be reported as a weighted
-MorphBPE extension/ablation, not as the unmodified paper algorithm. The penalty
-grid is intentionally unselected until independent development/test morphology
-and downstream translation evaluation are available. See
-`experiments/weighted_morphbpe_v3/README.md` for reproduction and current silver
-diagnostics.
-
-The explicit `compare-tokenizers` command and its compact `comp` shorthand are
-a separate runtime-constrained diagnostic extension:
-
-```powershell
-& $K compare-tokenizers `
-  --plain-artifact .\experiments\source_adjudicated_v1\artifacts\plain-bpe-tokenizer `
-  --morph-artifact .\experiments\source_adjudicated_v1\artifacts\selected-tokenizer `
-  --morph-lexicon .\experiments\source_adjudicated_v1\resources\training-lexicon.json `
-  --text "kabukasan"
-```
-
-That diagnostic requires equal vocabulary sizes and a runtime lexicon. It first
-segments each word and applies BPE independently inside each segment, providing
-a hard boundary guarantee not specified by the paper. BPE pieces remain
-statistical subwords rather than gold morpheme labels.
-
-For the runtime-constrained diagnostic, the installed `comp` shortcut resolves
-all paths automatically:
-
-```powershell
-comp 8k original "kasulatan"
-comp 8k experimental "kabukasan"
-comp 16k experimental "Bukas na datang ing pangulo."
-```
-
-Accepted sizes are `6k`, `8k`, and `16k`; accepted conditions are `original`
-and `experimental`. Run it inside the repository, or add `--root PATH` when
-invoking it elsewhere. Activate this repository's virtual environment first so
-its `comp.exe` is resolved ahead of Windows' unrelated system `comp.exe`.
-
-For the original canonical 6,080-entry implementation, use:
-
-```powershell
-& $K compare-tokenizers `
-  --plain-artifact .\experiments\source_adjudicated_v1\artifacts\plain-bpe-tokenizer `
-  --morph-artifact .\artifacts\selected-tokenizer `
-  --morph-lexicon .\resources\training-lexicon.json `
-  --text "kasulatan"
-```
-
-## Key outputs
-
-- Selected artifact: `artifacts/selected-tokenizer/`
-- Candidate artifacts: `artifacts/candidates/`
-- Training lexicon: `resources/training-lexicon.json`
-- Candidate/selection configs: `configs/`
-- Machine-readable validation reports: `reports/validation/`
-- Standalone runtime: `runtime/kapampangan_morphbpe_runtime/`
-- Future NLLB contract: `nllb/`
-
-Start with `docs/PAPER_TRACEABILITY.md`, `docs/ARCHITECTURE.md`,
-`reports/TRAINING_REPORT.md`, and `reports/VALIDATION_SELECTION_REPORT.md`.
+Tests cover artifact identity, captured runtime output, surface reconstruction,
+ambiguity, penalty ranking, deterministic ties, held-out isolation, CLI training,
+corruption rejection, and inference without training dependencies.

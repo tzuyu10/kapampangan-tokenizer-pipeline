@@ -12,6 +12,12 @@ __pycache__/
 *.dll
 *.so
 
+# Presentation build products and local session handoff.
+build/
+dist/
+*.egg-info/
+AGENT_CONTEXT.md
+
 # Third-party pretrained tokenizer files fetched from Hugging Face
 # (facebook/nllb-200-distilled-600M is CC-BY-NC-4.0; redistribution rights
 # are unresolved, so only the small provenance manifest -- revision, file

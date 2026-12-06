@@ -1,23 +1,14 @@
 from __future__ import annotations
 
-import sys
-from pathlib import Path
-
 from hypothesis import given
 from hypothesis import strategies as st
 
-_REPO_ROOT = Path(__file__).resolve().parents[1]
-_V4_ROOT = _REPO_ROOT / "experiments/expanded_morphology_v4"
-if str(_V4_ROOT) not in sys.path:
-    sys.path.insert(0, str(_V4_ROOT))
-
-from expanded_morphology import (  # noqa: E402
+from kapampangan_morphbpe.lexicon import TrainingLexicon
+from kapampangan_morphbpe.morphology_v4 import (
     NEW_CIRCUMFIX_PREFIXES,
     NEW_SUFFIX_FAMILIES,
     ExpandedMorphologicalSegmenter,
 )
-
-from kapampangan_morphbpe.lexicon import TrainingLexicon, load_lexicon  # noqa: E402
 
 
 def synthetic_lexicon() -> TrainingLexicon:
@@ -57,16 +48,6 @@ def test_target_misamban_matches_mi_an_circumfix_on_samba() -> None:
     assert result.rule_id == "CIRCUMFIX_MI_AN"
     assert result.underlying_display == "mi- + samba + -an"
     assert [unit.underlying for unit in result.underlying_units] == ["mi-", "samba", "-an"]
-
-
-def test_target_misamban_on_real_source_adjudicated_v2_lexicon() -> None:
-    """Same case against the real, unmodified v2 corpus lexicon (samba is already a root)."""
-    lexicon_path = _REPO_ROOT / "experiments/source_adjudicated_v2/resources/training-lexicon.json"
-    segmenter = ExpandedMorphologicalSegmenter(load_lexicon(lexicon_path))
-    result = segmenter.segment("misamban")
-    assert result.status == "accepted"
-    assert result.segments == ("mi", "samba", "n")
-    assert result.rule_id == "CIRCUMFIX_MI_AN"
 
 
 def test_pi_an_circumfix_locative() -> None:

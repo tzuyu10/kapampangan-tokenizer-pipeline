@@ -4,7 +4,7 @@ from pathlib import Path
 from typing import Any
 
 from .bpe import BPEModel
-from .constants import DATASET_FINGERPRINT, SCHEMA_VERSION, SPECIAL_TOKENS
+from .constants import SCHEMA_VERSION, SPECIAL_TOKENS
 from .serialization import fingerprint, sha256_file, write_json
 
 SUPPORTED_ARTIFACT_TYPES = frozenset({"kapampangan_morphbpe", "kapampangan_plain_bpe"})
@@ -86,7 +86,7 @@ def export_tokenizer_artifact(
         "merges": merges,
         "metadata": {
             **metadata,
-            "dataset_fingerprint": DATASET_FINGERPRINT,
+            "dataset_fingerprint": metadata.get("dataset_fingerprint", "unspecified"),
             "target_vocabulary_size": model.target_vocabulary_size,
             "actual_vocabulary_size": len(vocabulary),
             "merge_count": len(merges),
@@ -118,7 +118,7 @@ def export_tokenizer_artifact(
     manifest_body: dict[str, object] = {
         "schema_version": SCHEMA_VERSION,
         "artifact_type": artifact_type,
-        "dataset_fingerprint": DATASET_FINGERPRINT,
+        "dataset_fingerprint": metadata.get("dataset_fingerprint", "unspecified"),
         "core_file_sha256": core_hashes,
         "metadata": metadata,
         "target_vocabulary_size": model.target_vocabulary_size,

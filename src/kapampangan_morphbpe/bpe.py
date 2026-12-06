@@ -3,13 +3,9 @@ from __future__ import annotations
 import heapq
 from collections import Counter, defaultdict
 from dataclasses import dataclass
-from pathlib import Path
-from typing import Any, cast
 
-from .constants import DATASET_FINGERPRINT, SCHEMA_VERSION, SPECIAL_TOKENS
+from .constants import SCHEMA_VERSION, SPECIAL_TOKENS
 from .models import PreparedSequence
-from .prepare import load_prepared_stream
-from .serialization import fingerprint, read_json, sha256_file, write_json
 
 Pair = tuple[str, str]
 
@@ -225,46 +221,3 @@ class ConstrainedBPETrainer:
             "stopped_because": "no_permitted_pair" if failures else "maximum_target_reached",
         }
         return snapshots, report
-
-
-def train_candidate_models(
-    prepared_stream_path: Path,
-    prepared_manifest_path: Path,
-    grid_path: Path,
-    output_dir: Path,
-) -> tuple[dict[int, BPEModel], dict[str, object]]:
-    manifest_raw = read_json(prepared_manifest_path)
-    grid_raw = read_json(grid_path)
-    if not isinstance(manifest_raw, dict) or not isinstance(grid_raw, dict):
-        raise ValueError("prepared manifest and candidate grid must be objects")
-    manifest = cast(dict[str, Any], manifest_raw)
-    grid = cast(dict[str, Any], grid_raw)
-    if manifest.get("dataset_fingerprint") != DATASET_FINGERPRINT:
-        raise ValueError("prepared manifest dataset mismatch")
-    if (
-        grid.get("status") != "frozen_before_validation"
-        or grid.get("validation_results_observed_when_frozen") is not False
-    ):
-        raise ValueError("candidate grid was not frozen before validation")
-    if sha256_file(prepared_stream_path) != manifest.get("stream_sha256"):
-        raise ValueError("prepared stream hash mismatch")
-    targets_raw = grid.get("candidate_vocabulary_sizes")
-    if not isinstance(targets_raw, list) or not all(isinstance(item, int) for item in targets_raw):
-        raise ValueError("candidate vocabulary targets malformed")
-    targets = cast(list[int], targets_raw)
-    trainer = ConstrainedBPETrainer(load_prepared_stream(prepared_stream_path))
-    models, training_report = trainer.train(targets)
-    report_body: dict[str, object] = {
-        "schema_version": SCHEMA_VERSION,
-        "dataset_fingerprint": DATASET_FINGERPRINT,
-        "prepared_manifest_fingerprint": manifest.get("manifest_fingerprint"),
-        "candidate_grid_fingerprint": grid.get("grid_fingerprint"),
-        "family_training": training_report,
-        "model_fingerprints": {
-            str(target): fingerprint(model.to_dict()) for target, model in sorted(models.items())
-        },
-    }
-    report = {**report_body, "report_fingerprint": fingerprint(report_body)}
-    output_dir.mkdir(parents=True, exist_ok=True)
-    write_json(output_dir / "candidate-training-report.json", report)
-    return models, report
